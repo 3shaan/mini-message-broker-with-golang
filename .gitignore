@@ -1,0 +1,11 @@
+# Go build outputs
+/server
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+
+# Local editor and OS files
+.DS_Store
+.idea/
