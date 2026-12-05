@@ -3,7 +3,6 @@ package main
 import (
 	"log"
 	"net"
-	"time"
 
 	"github.com/3shaan/mini-message-broker-with-golang/learning/tcp-framing/internal/protocol"
 )
@@ -29,6 +28,18 @@ func main() {
 	for _, msg := range message {
 		err := protocol.WriteFrame(conn, []byte(msg))
 
+		// lets write this in simpler form
+
+		// frame := make([]byte, 4+len(msg))
+
+		// binary.BigEndian.PutUint32(frame[:4], uint32(len(msg)))
+
+		// copy(frame[4:], []byte(msg))
+
+		// _, err := conn.Write(frame)
+		// conn.Write(frame)
+		// conn.Write(frame)
+
 		if err != nil {
 			log.Println("Error writing message:", err)
 			return
@@ -36,7 +47,7 @@ func main() {
 
 		log.Println("Sent message:", msg)
 
-		time.Sleep(time.Second)
+		// time.Sleep(time.Second)
 	}
 
 }
