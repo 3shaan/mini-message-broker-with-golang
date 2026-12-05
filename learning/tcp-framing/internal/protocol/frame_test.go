@@ -46,3 +46,37 @@ func TestFrameWithFragmentedReader(t *testing.T) {
 	t.Logf("Successfully read message: %s", readMessage)
 
 }
+
+// now test multiple frame msg in single stream
+
+func TestMultipleFramesInSingleStream(t *testing.T) {
+	var steam bytes.Buffer
+
+	message := [][]byte{
+		[]byte("Hello"),
+		[]byte("World"),
+		[]byte("Goodbye"),
+	}
+
+	// encode multiple frames into the stream
+
+	for _, msg := range message {
+		if err := WriteFrame(&steam, msg); err != nil {
+			t.Fatalf("WriteFrame failed: %v", err)
+		}
+	}
+
+	// decode multiple frames from the stream
+
+	for _, originalMsg := range message {
+		readMsg, err := ReadFrame(&steam)
+		if err != nil {
+			t.Fatalf("ReadFrame failed: %v", err)
+		}
+
+		if !bytes.Equal(originalMsg, readMsg) {
+			t.Fatalf("Messages do not match. Original: %s, Read: %s", originalMsg, readMsg)
+		}
+		t.Logf("Successfully read message: %s", readMsg)
+	}
+}
